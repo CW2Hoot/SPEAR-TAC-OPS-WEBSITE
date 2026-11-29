@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPEAR TAC OPS</title>
+<meta name="description" content="SPEAR TAC OPS: an 18+ Arma Reforger co-op milsim unit for PC and PS5. Op night every Saturday 9 PM ET.">
+<meta property="og:title" content="SPEAR TAC OPS">
+<meta property="og:description" content="18+ Arma Reforger co-op milsim. PC + PS5. Op night every Saturday 9 PM ET.">
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field unit's recruiting board, terse and confident.
+   IDEA: an ops briefing folder: map grid, range rings, stenciled headers.
+   PICTURE: the SPEAR patch on a range-ring field, ring pulse behind it.
+   COLOUR and TYPE: deep OD green field, sand stencil type, signal green accent; Black Ops One, Oswald, Inter.
+   LAYOUT: full-width bands, hero centred on the patch, then about, op night, structure, join, follow. */
+:root{color-scheme:dark;--bg:#111a13;--bg2:#17231a;--line:#2b3d2e;--ink:#e9e2cf;--mut:#b5ad97;--sand:#d8c9a0;--grn:#7fae4c;--grn2:#5e8a3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sand)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Black Ops One",Impact,sans-serif;font-weight:400;color:var(--sand);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:18px}
+h3{font-size:21px;margin-bottom:6px}
+.k{font-family:Oswald,sans-serif;font-weight:700;color:var(--grn)}
+p{max-width:68ch;margin:0 0 14px;color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:rgba(17,26,19,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Black Ops One";font-size:20px;color:var(--sand);margin-right:auto}
+nav .brand img{width:36px;height:36px;border-radius:50%}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{font-family:Oswald;font-weight:500;text-decoration:none;color:var(--ink);padding:10px 10px;border-radius:6px}
+nav .links a:hover,nav .links a:focus-visible{background:var(--bg2);color:var(--sand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:8px;font-family:Oswald;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:.02em}
+.btn.p{background:var(--grn2);color:#fff}.btn.p:hover{background:var(--grn)}
+.btn.s{border:2px solid var(--sand);color:var(--sand)}.btn.s:hover{background:var(--sand);color:var(--bg)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--grn);outline-offset:3px}
+.hero{position:relative;overflow:hidden;text-align:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(44px,6vw,90px);background:radial-gradient(ellipse at 50% 38%,#1d2d20 0,var(--bg) 70%)}
+.rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.patch{width:clamp(200px,30vw,320px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px rgba(127,174,76,.18),0 24px 60px rgba(0,0,0,.55);display:block;margin:0 auto 26px}
+.hero h1{font-size:clamp(44px,8vw,92px)}
+.tag{font-family:Oswald;font-weight:700;color:var(--grn);font-size:clamp(18px,2.4vw,26px);margin:14px 0 4px}
+.when{font-family:Oswald;font-weight:500;color:var(--sand);font-size:clamp(17px,2vw,21px);margin:0 0 26px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card p{margin:0}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.alt .card{background:var(--bg)}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sched .t{font-family:Oswald;font-weight:700;font-size:22px;color:var(--sand);white-space:nowrap}
+.sched b{color:var(--ink);font-weight:600}
+.sched span{color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+th{font-family:Oswald;font-weight:500;color:var(--grn);font-size:15px}
+td:first-child{font-family:Oswald;font-weight:700;color:var(--sand);white-space:nowrap}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;list-style:none;padding:0;margin:0 0 28px}
+.steps li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grn2);color:#fff;font-family:"Black Ops One";margin-bottom:10px}
+.steps b{display:block;color:var(--sand);font-family:Oswald;font-size:19px;margin-bottom:4px}
+.steps span{color:var(--mut)}
+.reqs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.reqs li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:Oswald;font-weight:500;color:var(--ink)}
+.soc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.soc a{display:flex;align-items:center;gap:12px;min-height:64px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-decoration:none;color:var(--ink)}
+.soc a:hover{border-color:var(--grn)}
+.soc svg{width:26px;height:26px;flex:none;fill:var(--sand)}
+.soc b{display:block;font-family:Oswald;font-size:18px;color:var(--sand)}
+.soc small{color:var(--mut);font-size:14px}
+footer{padding:30px max(5vw,16px);border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:14px}
+footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;margin-bottom:4px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}nav .links{width:100%;justify-content:space-between}nav .links a{padding:10px 6px}}
+@media(max-width:600px){table{font-size:14px}.sched li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rings circle{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.jpg" alt="">SPEAR TAC OPS</a>
+  <div class="links"><a href="#about">About</a><a href="#ops">Op night</a><a href="#unit">Unit</a><a href="#join">Join</a><a href="#follow">Follow</a></div>
+</div></nav>
+
+<header class="band hero" id="top">
+  <svg class="rings" id="rings" aria-hidden="true"></svg>
+  <div class="wrap">
+    <img class="patch" src="logo.jpg" alt="SPEAR unit patch: a dagger inside a laurel wreath, motto Venimus, Vidimus, Vicimus">
+    <h1>SPEAR TAC OPS</h1>
+    <p class="tag">ARMA REFORGER &nbsp;|&nbsp; 18+ CO-OP MILSIM &nbsp;|&nbsp; PC + PS5</p>
+    <p class="when">Op night every Saturday, 9 PM Eastern</p>
+    <div class="cta"><a class="btn p" href="https://discord.gg/UUxDKBUEux">Join the Discord</a><a class="btn s" href="https://www.youtube.com/@SPEARTACOPS">Watch on YouTube</a></div>
+  </div>
+</header>
+
+<section class="band" id="about"><div class="wrap">
+  <h2>Who we are</h2>
+  <div class="split">
+    <div>
+      <p>SPEAR is a co-op milsim unit in Arma Reforger. We run a special operations company against AI on our own dedicated server, with real squads, real leaders and radio discipline, and we keep it fun.</p>
+      <p>Players from PC and PS5 play together. Every member has a service record that tracks their rank, qualifications and the ops they have attended.</p>
+      <p class="k">Venimus. Vidimus. Vicimus.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Dedicated server</h3><p>SPEAR's own modded server runs around the clock, so you can train or play outside op night.</p></div>
+      <div class="card"><h3>Comms that work</h3><p>Radios are tuned for you on spawn: your team net, your squad leaders' net and a command net for leadership.</p></div>
+      <div class="card"><h3>Air and fires</h3><p>Helicopter infil and exfil on call, plus a JTAC who brings in air and artillery support.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="ops"><div class="wrap split">
+  <div>
+    <h2>Op night</h2>
+    <p>Saturday at 9 PM Eastern is our main event. Ops are posted ahead of time in the Discord, and your attendance is added to your service record.</p>
+    <p>Trainings and smaller pickup ops happen through the week. Watch the operation schedule channel for times.</p>
+  </div>
+  <ul class="sched">
+    <li><span class="t">Before</span><div><b>Op order posted</b><br><span>The mission, the objective and the slots go up in the Discord.</span></div></li>
+    <li><span class="t">9:00 PM</span><div><b>Form up and brief</b><br><span>Get into your element, check your radio and listen to the plan.</span></div></li>
+    <li><span class="t">Step off</span><div><b>Execute</b><br><span>Infil by air or ground, work the objective, call for fires and support.</span></div></li>
+    <li><span class="t">After</span><div><b>Debrief</b><br><span>What went right and what didn't. Promotions and awards are posted in the Discord.</span></div></li>
+  </ul>
+</div></section>
+
+<section class="band" id="unit"><div class="wrap">
+  <h2>Command and elements</h2>
+  <div class="split">
+    <table>
+      <thead><tr><th>Billet</th><th>Rank</th><th>Name</th></tr></thead>
+      <tbody>
+        <tr><td>Commanding Officer</td><td>CPT</td><td>Hoot</td></tr>
+        <tr><td>Command Sergeant Major</td><td>CSM</td><td>MinioN</td></tr>
+        <tr><td>Platoon Leader</td><td>1LT</td><td>Pirate</td></tr>
+        <tr><td>Platoon Sergeant</td><td>SGM</td><td>Muff</td></tr>
+        <tr><td>JTAC</td><td>MSG</td><td>dyl</td></tr>
+      </tbody>
+    </table>
+    <div class="grid">
+      <div class="card"><h3>TOC</h3><p>Tactical operations center. Command runs the op and the command net from here.</p></div>
+      <div class="card"><h3>1A / 1B / 1C</h3><p>The rifle teams. Each has a team leader and its own radio net.</p></div>
+      <div class="card"><h3>FIRES and AVN</h3><p>The JTAC and fire support, plus the aviation that moves the teams in and out.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="join"><div class="wrap">
+  <h2>Join SPEAR</h2>
+  <ul class="reqs"><li>18 or older</li><li>Arma Reforger on PC or PS5</li><li>A working mic</li><li>Discord</li></ul>
+  <ol class="steps">
+    <li><b>Join the Discord</b><span>Everything runs through it: ops, trainings, records and the schedule.</span></li>
+    <li><b>Read the rules</b><span>Then introduce yourself and get your recruit role.</span></li>
+    <li><b>Link your account</b><span>Connect your game account so your service record follows you.</span></li>
+    <li><b>Show up Saturday</b><span>Come to an op. Leaders will slot you into a team and get your radio set.</span></li>
+  </ol>
+  <a class="btn p" href="https://discord.gg/UUxDKBUEux">Join the Discord</a>
+</div></section>
+
+<section class="band" id="follow"><div class="wrap">
+  <h2>Follow SPEAR</h2>
+  <div class="soc">
+    <a href="https://www.youtube.com/@SPEARTACOPS"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg><span><b>YouTube</b><small>@SPEARTACOPS</small></span></a>
+    <a href="https://www.instagram.com/speartacops/"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><span><b>Instagram</b><small>@speartacops</small></span></a>
+    <a href="https://www.tiktok.com/@speartacops"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg><span><b>TikTok</b><small>@speartacops</small></span></a>
+    <a href="https://x.com/SPEARTACOPS"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span><b>X</b><small>@SPEARTACOPS</small></span></a>
+    <a href="https://www.facebook.com/profile.php?id=61596938046327"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.5c-4 0-4.9 3-4.9 4.9v2.1H6.8v4h2.3V22.5H14V12.5h3.3l.4-4z"/></svg><span><b>Facebook</b><small>SPEAR TAC OPS</small></span></a>
+    <a href="https://discord.gg/UUxDKBUEux"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg><span><b>Discord</b><small>discord.gg/UUxDKBUEux</small></span></a>
+  </div>
+</div></section>
+
+<footer>
+  <div class="m">SPEAR TAC OPS</div>
+  A fan-run Arma Reforger community. Not affiliated with Bohemia Interactive or the U.S. Army.
+</footer>
+
+<script>
+{
+  const s = document.getElementById('rings');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, cx = W / 2, cy = H * 0.36;
+    let out = '';
+    for (let i = 1; i <= 14; i++) {
+      const r = i * Math.max(W, H) / 16;
+      out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2b3d2e" stroke-width="1.2" opacity="${(1 - i / 16).toFixed(2)}"/>`;
+    }
+    if (!still) out += `<circle cx="${cx}" cy="${cy}" r="60" fill="none" stroke="#7fae4c" stroke-width="2" opacity="0"><animate attributeName="r" from="140" to="${Math.max(W, H) / 1.4}" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.5;0" dur="5s" repeatCount="indefinite"/></circle>`;
+    out += `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#2b3d2e"/><line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="#2b3d2e"/>`;
+    s.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
+}
+</script>
+</body>
+</html>
