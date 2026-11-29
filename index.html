@@ -77,6 +77,19 @@ td:first-child{font-family:Oswald;font-weight:700;color:var(--sand);white-space:
 .soc svg{width:26px;height:26px;flex:none;fill:var(--sand)}
 .soc b{display:block;font-family:Oswald;font-size:18px;color:var(--sand)}
 .soc small{color:var(--mut);font-size:14px}
+.status{background:var(--bg2);border-block:1px solid var(--line)}
+.stat-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-bottom:18px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#8a8a7a;margin-right:10px;vertical-align:middle;box-shadow:0 0 0 4px rgba(138,138,122,.2)}
+.dot.on{background:#6fd35a;box-shadow:0 0 0 4px rgba(111,211,90,.22)}
+.dot.off{background:#d0533f;box-shadow:0 0 0 4px rgba(208,83,63,.22)}
+.state{font-family:Oswald;font-weight:700;font-size:26px;color:var(--ink)}
+.count{font-family:"Black Ops One";font-size:44px;color:var(--sand);line-height:1}
+.count small{font-family:Oswald;font-size:18px;color:var(--mut);margin-left:6px}
+.roster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.roster li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:Oswald;font-weight:500;color:var(--ink);display:flex;justify-content:space-between;gap:10px}
+.roster li span{color:var(--grn);font-weight:700}
+.stat-note{color:var(--mut);font-size:14px;margin-top:14px}
+.addr{font-family:Oswald;color:var(--sand)}
 footer{padding:30px max(5vw,16px);border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:14px}
 footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;margin-bottom:4px}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}nav .links{width:100%;justify-content:space-between}nav .links a{padding:10px 6px}}
@@ -87,7 +100,7 @@ footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;ma
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="logo.jpg" alt="">SPEAR TAC OPS</a>
-  <div class="links"><a href="#about">About</a><a href="#ops">Op night</a><a href="#unit">Unit</a><a href="#join">Join</a><a href="#follow">Follow</a></div>
+  <div class="links"><a href="#status">Server</a><a href="#about">About</a><a href="#ops">Op night</a><a href="#unit">Unit</a><a href="#join">Join</a><a href="#follow">Follow</a></div>
 </div></nav>
 
 <header class="band hero" id="top">
@@ -100,6 +113,17 @@ footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;ma
     <div class="cta"><a class="btn p" href="https://discord.gg/UUxDKBUEux">Join the Discord</a><a class="btn s" href="https://www.youtube.com/@SPEARTACOPS">Watch on YouTube</a></div>
   </div>
 </header>
+
+<section class="band status" id="status" aria-live="polite"><div class="wrap">
+  <h2>Server status</h2>
+  <div class="stat-top">
+    <div class="state"><span class="dot" id="st-dot"></span><span id="st-state">Checking...</span></div>
+    <div class="count" id="st-count">-<small>online</small></div>
+    <div class="addr">Search <b>SPEAR TAC OPS</b> in the Arma Reforger server browser</div>
+  </div>
+  <ul class="roster" id="st-list"></ul>
+  <p class="stat-note" id="st-note">Live from the game server, updated every minute.</p>
+</div></section>
 
 <section class="band" id="about"><div class="wrap">
   <h2>Who we are</h2>
@@ -198,6 +222,39 @@ footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;ma
   };
   const ro = new ResizeObserver(draw);
   ro.observe(s);
+}
+
+{
+  const API = 'https://spear-status.stonebm87.workers.dev/status';
+  const dot = document.getElementById('st-dot'), state = document.getElementById('st-state');
+  const count = document.getElementById('st-count'), list = document.getElementById('st-list'), note = document.getElementById('st-note');
+  const setCount = (n) => { count.textContent = n; const sm = document.createElement('small'); sm.textContent = 'online'; count.appendChild(sm); };
+  async function load() {
+    try {
+      const r = await fetch(API, { cache: 'no-store' });
+      const d = await r.json();
+      list.replaceChildren();
+      if (d.online) {
+        dot.className = 'dot on'; state.textContent = 'Online'; setCount(d.count);
+        if (!d.players.length) { const li = document.createElement('li'); li.textContent = 'Nobody on right now. Be the first.'; list.appendChild(li); }
+        for (const p of d.players) {
+          const li = document.createElement('li'); li.textContent = p.n;
+          if (p.p) { const sp = document.createElement('span'); sp.textContent = p.p; li.appendChild(sp); }
+          list.appendChild(li);
+        }
+        const ago = Math.max(0, d.now - d.updated);
+        note.textContent = 'Live from the game server. Last report ' + (ago < 90 ? 'just now' : Math.round(ago / 60) + ' minutes ago') + '.';
+      } else {
+        dot.className = 'dot off'; state.textContent = 'Offline or restarting'; setCount(0);
+        note.textContent = 'The server has not reported in the last few minutes. Check the Discord for news.';
+      }
+    } catch (e) {
+      dot.className = 'dot'; state.textContent = 'Status unavailable'; count.textContent = '';
+      note.textContent = 'Could not reach the status service. Try again in a minute.';
+    }
+  }
+  load();
+  setInterval(load, 30000);
 }
 </script>
 </body>
