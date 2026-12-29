@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPEAR TAC OPS</title>
-<meta name="description" content="SPEAR TAC OPS: an 18+ Arma Reforger co-op milsim unit for PC and PS5. Op night every Saturday 9 PM ET.">
+<meta name="description" content="SPEAR TAC OPS: an 18+ Arma Reforger PC co-op milsim community with custom PvE missions on Everon.">
 <meta property="og:title" content="SPEAR TAC OPS">
-<meta property="og:description" content="18+ Arma Reforger co-op milsim. PC + PS5. Op night every Saturday 9 PM ET.">
+<meta property="og:description" content="18+ Arma Reforger PC co-op milsim. Custom Everon PvE missions and organized operations.">
 <meta property="og:url" content="https://speartacops.com/">
 <meta property="og:image" content="https://speartacops.com/og.jpg">
 <link rel="icon" href="logo.jpg">
@@ -52,6 +52,10 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--grn);outline-offset:3
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
 .card p{margin:0}
+.event-card{max-width:710px;margin:30px auto 0;text-align:left;border-color:var(--grn2);padding:clamp(20px,4vw,30px)}
+.event-card h2{font-size:clamp(27px,4vw,40px);margin:8px 0}
+.event-card .event-time{font-family:Oswald,sans-serif;font-size:20px;color:var(--sand);margin:0 0 14px}
+.event-card .btn{margin-top:18px}
 .alt{background:var(--bg2);border-block:1px solid var(--line)}
 .alt .card{background:var(--bg)}
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -108,9 +112,16 @@ footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;ma
   <div class="wrap">
     <img class="patch" src="logo.jpg" alt="SPEAR unit patch: a dagger inside a laurel wreath, motto Venimus, Vidimus, Vicimus">
     <h1>SPEAR TAC OPS</h1>
-    <p class="tag">ARMA REFORGER &nbsp;|&nbsp; 18+ CO-OP MILSIM &nbsp;|&nbsp; PC + PS5</p>
-    <p class="when">Op night every Saturday, 9 PM Eastern</p>
+    <p class="tag">ARMA REFORGER &nbsp;|&nbsp; 18+ CO-OP MILSIM &nbsp;|&nbsp; PC</p>
+    <p class="when">Drop-in PvE on Everon. Organized ops in Discord.</p>
     <div class="cta"><a class="btn p" href="https://discord.gg/UUxDKBUEux">Join the Discord</a><a class="btn s" href="https://www.youtube.com/@SPEARTACOPS">Watch on YouTube</a></div>
+    <section class="card event-card" id="new-player-night" aria-labelledby="event-title">
+      <p class="k">UPCOMING EVENT</p>
+      <h2 id="event-title">New Player Night</h2>
+      <p class="event-time"><time datetime="2027-01-02T20:00:00-05:00">Saturday, January 2 &nbsp;|&nbsp; 8 PM Eastern</time></p>
+      <p>New to Reforger or just looking for people to play with? Come hang out, learn the server and run some missions with us. No SPEAR membership required. Meet in General Hangout on Discord.</p>
+      <a class="btn p" href="https://discord.gg/KPRjpxGD?event=1587538100676993164">RSVP on Discord</a>
+    </section>
   </div>
 </header>
 
@@ -130,7 +141,7 @@ footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;ma
   <div class="split">
     <div>
       <p>SPEAR is a co-op milsim unit in Arma Reforger. We run a special operations company against AI on our own dedicated server, with real squads, real leaders and radio discipline, and we keep it fun.</p>
-      <p>Players from PC and PS5 play together. Every member has a service record that tracks their rank, qualifications and the ops they have attended.</p>
+      <p>Our current server is focused on PC. New players can drop in without joining the unit. Members have a service record that tracks their rank, qualifications and ops.</p>
       <p class="k">Venimus. Vidimus. Vicimus.</p>
     </div>
     <div class="grid">
@@ -144,12 +155,12 @@ footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;ma
 <section class="band alt" id="ops"><div class="wrap split">
   <div>
     <h2>Op night</h2>
-    <p>Saturday at 9 PM Eastern is our main event. Ops are posted ahead of time in the Discord, and your attendance is added to your service record.</p>
+    <p>Ops are posted ahead of time in Discord, with times in U.S. Eastern Time. Your attendance is added to your service record.</p>
     <p>Trainings and smaller pickup ops happen through the week. Watch the operation schedule channel for times.</p>
   </div>
   <ul class="sched">
     <li><span class="t">Before</span><div><b>Op order posted</b><br><span>The mission, the objective and the slots go up in the Discord.</span></div></li>
-    <li><span class="t">9:00 PM</span><div><b>Form up and brief</b><br><span>Get into your element, check your radio and listen to the plan.</span></div></li>
+    <li><span class="t">Start</span><div><b>Form up and brief</b><br><span>Get into your element, check your radio and listen to the plan.</span></div></li>
     <li><span class="t">Step off</span><div><b>Execute</b><br><span>Infil by air or ground, work the objective, call for fires and support.</span></div></li>
     <li><span class="t">After</span><div><b>Debrief</b><br><span>What went right and what didn't. Promotions and awards are posted in the Discord.</span></div></li>
   </ul>
@@ -178,12 +189,12 @@ footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;ma
 
 <section class="band alt" id="join"><div class="wrap">
   <h2>Join SPEAR</h2>
-  <ul class="reqs"><li>18 or older</li><li>Arma Reforger on PC or PS5</li><li>A working mic</li><li>Discord</li></ul>
+  <ul class="reqs"><li>18 or older</li><li>Arma Reforger on PC</li><li>A working mic</li><li>Discord</li></ul>
   <ol class="steps">
     <li><b>Join the Discord</b><span>Everything runs through it: ops, trainings, records and the schedule.</span></li>
     <li><b>Read the rules</b><span>Then introduce yourself and get your recruit role.</span></li>
     <li><b>Link your account</b><span>Connect your game account so your service record follows you.</span></li>
-    <li><b>Show up Saturday</b><span>Come to an op. Leaders will slot you into a team and get your radio set.</span></li>
+    <li><b>Join an op</b><span>Check the Discord schedule. Leaders can help you get set up.</span></li>
   </ol>
   <a class="btn p" href="https://discord.gg/UUxDKBUEux">Join the Discord</a>
 </div></section>
@@ -206,6 +217,10 @@ footer .m{font-family:Oswald;font-weight:500;color:var(--sand);font-size:16px;ma
 </footer>
 
 <script>
+{
+  const event = document.getElementById('new-player-night');
+  if (event && Date.now() >= Date.parse('2027-01-03T07:00:00Z')) event.hidden = true;
+}
 {
   const s = document.getElementById('rings');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
